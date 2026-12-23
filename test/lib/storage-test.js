@@ -137,7 +137,8 @@ describe('lib/storage', () => {
     getBookmarkFolderUUID().then(resultUUID => {
       expect(global.browser.storage.local.get.called).to.be.true;
       expect(global.browser.storage.local.set.called).to.be.true;
-      expect(resultUUID).to.exist;
+      expect(resultUUID).to.match(
+        /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/);
       done();
     }).catch(err => {
       expect(err).to.not.exist;
