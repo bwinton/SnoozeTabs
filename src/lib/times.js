@@ -45,6 +45,11 @@ export function timeForId(time, id) {
       break;
     case 'weekend':
       rv = rv.day(6).hour(8).minute(30);
+      // day(6) is Saturday of the current week, which is already past from
+      // Saturday 08:30 onwards, so move on to next Saturday.
+      if (!rv.isAfter(time)) {
+        rv = rv.add(1, 'week');
+      }
       text = getLocalizedDateTime(rv, 'short_date_time');
       break;
     case 'week':
