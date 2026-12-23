@@ -3,10 +3,9 @@
   "description": "An add-on to let you snooze your tabs for a while.",
   "id": "snoozetabs@lantwin.de",
   "version": "1.2.0",
-  "author": "Blake Winton <bwinton@latte.ca>",
+  "author": "Oliver Lantwin, Blake Winton",
   "contributors": [
-    "Les Orchard <me@lmorchard.com> (http://lmorchard.com/)",
-    "Oliver Lantwin"
+    "Les Orchard <me@lmorchard.com> (http://lmorchard.com/)"
   ],
   "homepage": "https://github.com/bwinton/SnoozeTabs#readme",
   "bugs": {
@@ -75,7 +74,6 @@
   "webextensionManifest": {
     "manifest_version": 2,
     "name": "Snooze Tabs",
-    "author": "Blake Winton, Oliver Lantwin",
     "default_locale": "en_US",
     "description": "__MSG_extDesc__",
     "icons": {
