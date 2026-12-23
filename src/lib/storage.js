@@ -1,5 +1,3 @@
-import uuidV4 from 'uuid/v4';
-
 export const KEY_BOOKMARK_FOLDER_UUID = 'bookmarkFolderUUID';
 export const KEY_DONT_SHOW = 'dontShow';
 
@@ -72,7 +70,7 @@ function lookUpBookmarkFolderUUID() {
 
     // Otherwise, generate a new UUID and return it after storing it.
     const update = {};
-    update[KEY_BOOKMARK_FOLDER_UUID] = uuidV4();
+    update[KEY_BOOKMARK_FOLDER_UUID] = crypto.randomUUID();
     return browser.storage.local.set(update)
       .then(() => update[KEY_BOOKMARK_FOLDER_UUID]);
   });
