@@ -14,7 +14,7 @@ module.exports = function(api) {
         // Keep in step with strict_min_version in bin/generate-manifest.js.
         // An unset target means ES5, whose async functions need a regenerator
         // runtime we do not bundle.
-        targets: test ? { node: 'current' } : { firefox: '140' },
+        targets: test ? { node: 'current' } : { firefox: '153' },
         modules: test ? 'commonjs' : false
       }],
       '@babel/preset-react'

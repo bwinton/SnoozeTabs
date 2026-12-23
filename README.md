@@ -14,7 +14,7 @@ When this add-on is installed and finds such a folder, it shows a notification o
 
 ## Requirements
 
-* Firefox 140 or later (the oldest ESR still receiving security updates)
+* Firefox 153 or later (the current ESR)
 * Node.js 24.20.0 to build (see `.nvmrc`)
 
 ## Building
