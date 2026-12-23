@@ -11,7 +11,11 @@ const manifest = Object.assign({
   'browser_specific_settings': {
     'gecko': {
       'id': packageMeta.id,
-      'strict_min_version': '140.0'
+      'strict_min_version': '140.0',
+      // AMO requires new add-ons to declare this. Nothing leaves the browser.
+      'data_collection_permissions': {
+        'required': ['none']
+      }
     }
   }
 }, packageMeta.webextensionManifest);
