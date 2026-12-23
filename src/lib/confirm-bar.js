@@ -55,105 +55,112 @@ browser.runtime.onMessage.addListener(function({message, confirmIconData, closeD
   const buildConfirmBar = () => {
     const iframeDocument = iframe.contentDocument;
     if (iframeDocument.getElementById(confirmationId)) { return; }
-    let confirmationBar = iframeDocument.createElement('div');
-    confirmationBar.id = 'snoozetabs-confirmation-bar';
+    const el = (tag, props = {}, text = '') => {
+      const node = Object.assign(iframeDocument.createElement(tag), props);
+      if (text) { node.textContent = text; }
+      return node;
+    };
+
+    const style = el('style', {}, `
+      #${confirmationId} * {
+        margin: 8px 0 8px 8px;
+      }
+      #${confirmationId} {
+        -moz-user-select: none;
+        align-items: center;
+        background-color: #eee;
+        box-shadow: 0 0 4px rgba(0,0,0,0.35);
+        color: #0c0c0d;
+        display: flex;
+        flex-direction: row;
+        font: message-box;
+        font-family: Lucida Grande, Tahoma, sans-serif;
+        font-size: 13px;
+        text-shadow: none;
+        min-height: 40px;
+        margin: 0;
+        position: fixed;
+        left: 0px;
+        top: -45px;
+        transition: top 150ms ease-out;
+        width: 100%;
+        z-index: ${Number.MAX_SAFE_INTEGER};
+      }
+      #${confirmationId}.shown {
+        top: 0;
+      }
+      #${confirmationId} img {
+        height: 24px;
+        width: 24px;
+      }
+      #${confirmationId} button {
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        background-color: rgba(12,12,13,0.1);
+        font-family: Lucida Grande, Tahoma, sans-serif;
+        font-size: 13px;
+        height: 32px;
+        width: 6em;
+      }
+      #${confirmationId} button:hover,
+      #${confirmationId} button:focus {
+        background-color: rgba(12,12,13,0.2);
+      }
+      #${confirmationId} button:active {
+        background-color: rgba(12,12,13,0.3);
+      }
+      #${confirmationId} button.ok {
+        background-color: #0060df;
+        color: #fff;
+      }
+      #${confirmationId} button.ok:hover,
+      #${confirmationId} button.ok:focus {
+        background-color: #003eaa;
+      }
+      #${confirmationId} button.ok:active {
+        background-color: #002275;
+      }
+      #${confirmationId} input, #${confirmationId} label {
+        font-size: 11px;
+      }
+      #${confirmationId} label {
+        margin-left: 3px;
+      }
+      #${confirmationId} .spacer {
+        flex: 1;
+      }
+      #${confirmationId} #${closeId} {
+        cursor: pointer;
+        height: 16px;
+        margin-right: 16px;
+        width: 16px;
+      }
+    `);
+
+    const showCheckbox = el('input', {type: 'checkbox', id: showId});
+    const okButton = el('button', {className: 'ok', id: okId}, okTitle);
+    const cancelButton = el('button', {id: cancelId}, cancelTitle);
+    const closeButton = el('img', {id: closeId, src: closeData, alt: closeAltText});
+
+    const confirmationBar = el('div', {id: confirmationId, dir: langDir});
+    confirmationBar.append(
+      style,
+      el('img', {src: confirmIconData, alt: iconAltText}),
+      el('span', {}, timeTitle),
+      okButton,
+      cancelButton,
+      el('div', {className: 'spacer'}),
+      showCheckbox,
+      el('label', {htmlFor: showId}, dontShowLabel),
+      closeButton
+    );
     iframeDocument.body.appendChild(confirmationBar);
-
-    confirmationBar.outerHTML = `<div id="${confirmationId}" dir="${langDir}">
-      <style>
-        #${confirmationId} * {
-          margin: 8px 0 8px 8px;
-        }
-        #${confirmationId} {
-          -moz-user-select: none;
-          align-items: center;
-          background-color: #eee;
-          box-shadow: 0 0 4px rgba(0,0,0,0.35);
-          color: #0c0c0d;
-          display: flex;
-          flex-direction: row;
-          font: message-box;
-          font-family: Lucida Grande, Tahoma, sans-serif;
-          font-size: 13px;
-          text-shadow: none;
-          min-height: 40px;
-          margin: 0;
-          position: fixed;
-          left: 0px;
-          top: -45px;
-          transition: top 150ms ease-out;
-          width: 100%;
-          z-index: ${Number.MAX_SAFE_INTEGER};
-        }
-        #${confirmationId}.shown {
-          top: 0;
-        }
-        #${confirmationId} img {
-          height: 24px;
-          width: 24px;
-        }
-        #${confirmationId} button {
-          border: none;
-          padding: 0;
-          cursor: pointer;
-          background-color: rgba(12,12,13,0.1);
-          font-family: Lucida Grande, Tahoma, sans-serif;
-          font-size: 13px;
-          height: 32px;
-          width: 6em;
-        }
-        #${confirmationId} button:hover,
-        #${confirmationId} button:focus {
-          background-color: rgba(12,12,13,0.2);
-        }
-        #${confirmationId} button:active {
-          background-color: rgba(12,12,13,0.3);
-        }
-        #${confirmationId} button.ok {
-          background-color: #0060df;
-          color: #fff;
-        }
-        #${confirmationId} button.ok:hover,
-        #${confirmationId} button.ok:focus {
-          background-color: #003eaa;
-        }
-        #${confirmationId} button.ok:active {
-          background-color: #002275;
-        }
-        #${confirmationId} input, #${confirmationId} label {
-          font-size: 11px;
-        }
-        #${confirmationId} label {
-          margin-left: 3px;
-        }
-        #${confirmationId} .spacer {
-          flex: 1;
-        }
-        #${confirmationId} #${closeId} {
-          cursor: pointer;
-          height: 16px;
-          margin-right: 16px;
-          width: 16px;
-        }
-
-      </style>
-      <img src="${confirmIconData}" alt="${iconAltText}">
-      <span>${timeTitle}</span>
-      <button class="ok" id="${okId}">${okTitle}</button>
-      <button id="${cancelId}">${cancelTitle}</button>
-      <div class="spacer"></div>
-      <input type="checkbox" id="${showId}"/><label for="${showId}">${dontShowLabel}</label>
-      <img id="${closeId}" src="${closeData}" alt="${closeAltText}">
-    </div>`;
-
-    confirmationBar = iframeDocument.getElementById(confirmationId);
-    const showCheckbox = iframeDocument.getElementById(showId);
 
     window.setTimeout(() => {
       confirmationBar.classList.add('shown');
     }, 100);
 
-    const okButton = iframeDocument.getElementById(okId);
     okButton.addEventListener('click', () => {
       browser.runtime.sendMessage({
         'op': 'confirm',
@@ -168,10 +175,8 @@ browser.runtime.onMessage.addListener(function({message, confirmIconData, closeD
       sendShowUpdate(showCheckbox);
     };
 
-    const cancelButton = iframeDocument.getElementById(cancelId);
     cancelButton.addEventListener('click', hideBar);
 
-    const closeButton = iframeDocument.getElementById(closeId);
     closeButton.addEventListener('click', hideBar);
 
   };

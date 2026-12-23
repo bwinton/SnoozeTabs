@@ -9,6 +9,8 @@ module.exports = {
   mode: NODE_ENV,
   devtool: false,
   output: {
+    // Lets webpack's runtime use globalThis instead of new Function('return this').
+    environment: { globalThis: true },
     path: path.resolve(__dirname, 'dist'),
     filename: '[name].js'
   },
