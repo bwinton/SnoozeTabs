@@ -2,6 +2,8 @@
 
 [![CI](https://github.com/bwinton/SnoozeTabs/actions/workflows/ci.yml/badge.svg)](https://github.com/bwinton/SnoozeTabs/actions/workflows/ci.yml)
 
+**Install from Mozilla Add-Ons: [<img src="/src/icons/color_bell_icon.svg" alt="bell icon" height="18" width="18" /> Snooze Tabs](https://addons.mozilla.org/en-US/firefox/addon/snooze-tabs-unsnoozed/ "Snooze Tabs – Get this Extension for 🦊 Firefox (en-US)")**
+
 A Firefox add-on that closes a tab and brings it back later: later today, tomorrow, at the weekend, next week, next month, the next time Firefox starts, or at a date and time you pick. The toolbar button and the tab context menu both offer these choices, and "Manage Snoozed Tabs" lists what is waiting to wake.
 
 Snooze Tabs started as a Mozilla Test Pilot experiment. This repository carries it on under a new add-on ID, `snoozetabs@lantwin.de`. The add-on sends no data anywhere: snoozed tabs live in the add-on's local storage and in a bookmark folder named "Snoozed Tabs (…)".
